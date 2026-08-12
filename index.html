@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>The Last Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- GRAIN / VIGNETTE OVERLAY (persistent) -->
+  <div class="global-grain" aria-hidden="true"></div>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen active" aria-label="Title screen">
+    <div class="title-ambience" aria-hidden="true">
+      <div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div>
+      <div class="dust d4"></div><div class="dust d5"></div>
+    </div>
+    <div class="title-clock" aria-hidden="true">2:13</div>
+    <div class="title-content">
+      <h1 class="title-main">THE LAST ROOM</h1>
+      <p class="title-sub">A short psychological horror experience</p>
+      <nav class="title-menu">
+        <button class="menu-btn" data-action="begin">Begin</button>
+        <button class="menu-btn" data-action="continue" id="continue-btn" hidden>Continue</button>
+        <button class="menu-btn" data-action="endings">Endings</button>
+        <button class="menu-btn" data-action="settings">Settings</button>
+        <button class="menu-btn" data-action="credits">Credits</button>
+      </nav>
+    </div>
+    <div class="title-footnote">Some doors are locked for a reason.</div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div class="scene" id="scene-root">
+      <div class="scene-bg" id="scene-bg"></div>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="hotspots" id="hotspots"></div>
+    </div>
+
+    <!-- top bar -->
+    <header class="game-topbar">
+      <div class="location-label" id="location-label">Bedroom</div>
+      <div class="topbar-controls">
+        <button class="icon-btn" id="journal-btn" title="Clues" aria-label="Open clue journal">
+          <span class="icon-dot"></span> Clues <span id="clue-count">0</span>
+        </button>
+        <button class="icon-btn" id="mute-btn" title="Mute" aria-label="Toggle sound">♪</button>
+        <button class="icon-btn" id="pause-btn" title="Menu" aria-label="Open menu">Menu</button>
+      </div>
+    </header>
+
+    <!-- navigation between locations -->
+    <nav class="location-nav" id="location-nav" aria-label="Move to another room"></nav>
+
+    <!-- dialogue / narration panel -->
+    <div class="dialogue-panel" id="dialogue-panel" hidden>
+      <div class="dialogue-speaker" id="dialogue-speaker" hidden></div>
+      <p class="dialogue-text" id="dialogue-text"></p>
+      <button class="dialogue-continue" id="dialogue-continue" aria-label="Continue">continue ›</button>
+    </div>
+
+    <!-- choice panel -->
+    <div class="choice-panel" id="choice-panel" hidden></div>
+
+    <!-- journal panel -->
+    <div class="journal-panel" id="journal-panel" hidden>
+      <div class="journal-inner">
+        <h2>Things I Know</h2>
+        <ul id="journal-list"></ul>
+        <button class="menu-btn small" id="journal-close">Close</button>
+      </div>
+    </div>
+
+    <!-- puzzle overlay -->
+    <div class="puzzle-overlay" id="puzzle-overlay" hidden></div>
+
+  </section>
+
+  <!-- ============ SETTINGS SCREEN ============ -->
+  <section id="screen-settings" class="screen" aria-label="Settings">
+    <div class="panel-narrow">
+      <h2>Settings</h2>
+      <label class="setting-row">
+        <span>Mute all sound</span>
+        <input type="checkbox" id="setting-mute">
+      </label>
+      <label class="setting-row">
+        <span>Text speed</span>
+        <select id="setting-textspeed">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+          <option value="instant">Instant</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span>Reduce motion</span>
+        <input type="checkbox" id="setting-motion">
+      </label>
+      <label class="setting-row">
+        <span>High contrast text</span>
+        <input type="checkbox" id="setting-contrast">
+      </label>
+      <div class="setting-actions">
+        <button class="menu-btn" data-action="back-from-settings">Back</button>
+        <button class="menu-btn danger" id="reset-btn">Reset progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDITS SCREEN ============ -->
+  <section id="screen-credits" class="screen" aria-label="Credits">
+    <div class="panel-narrow">
+      <h2>Credits</h2>
+      <p class="credits-text">THE LAST ROOM</p>
+      <p class="credits-role">Written, designed, and built as a short interactive fiction experience.</p>
+      <p class="credits-role">Every clock in this house agrees. That should tell you something.</p>
+      <button class="menu-btn" data-action="back-to-title">Back to title</button>
+    </div>
+  </section>
+
+  <!-- ============ ENDINGS GALLERY ============ -->
+  <section id="screen-endings" class="screen" aria-label="Endings gallery">
+    <div class="panel-wide">
+      <h2>Endings</h2>
+      <div class="endings-grid" id="endings-grid"></div>
+      <button class="menu-btn" data-action="back-to-title">Back to title</button>
+    </div>
+  </section>
+
+  <!-- ============ ENDING RESULT SCREEN ============ -->
+  <section id="screen-ending-result" class="screen" aria-label="Ending">
+    <div class="ending-content">
+      <div class="ending-eyebrow" id="ending-eyebrow">ENDING</div>
+      <h2 class="ending-title" id="ending-title"></h2>
+      <p class="ending-text" id="ending-text"></p>
+      <div class="ending-actions">
+        <button class="menu-btn" data-action="back-to-title">Title</button>
+        <button class="menu-btn" data-action="play-again">Play again</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
